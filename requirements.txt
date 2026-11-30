@@ -1,0 +1,38 @@
+# Core dependencies for InterWM.
+# Tested with Python 3.8 / 3.9. The TensorFlow 2.11 + Waymo 1.6.0 + NumPy 1.22.4
+# combination is version-sensitive; keep these pins.
+
+# --- deep learning ---
+torch==2.1.1
+torchvision==0.16.1
+torchaudio==2.1.1
+
+# --- Waymo Open Motion Dataset I/O ---
+tensorflow==2.11.0
+waymo-open-dataset-tf-2-11-0==1.6.0
+
+# --- scientific stack ---
+numpy==1.22.4
+scipy
+pandas==1.5.3
+matplotlib
+shapely==2.0.2
+tqdm
+
+# --- MPC closed-loop planner (MPC_utils) ---
+casadi==3.6.4
+autograd==1.6.2
+dill==0.3.8
+
+# --- feasibility-based ego-control reconstruction (data_process_step_2.py, feasibility_utils.py) ---
+# CommonOcean Drivability Checker stack. The drivability checker itself
+# (commonocean_dc, ships compiled extensions) is installed from source --
+# see the "Installation" section of README.md.
+commonocean-io==2023.1
+commonocean-rules==1.0.2
+commonocean-vessel-models==1.0.0
+commonroad-drivability-checker==2023.1
+commonroad-vehicle-models==3.0.2
+
+# --- differentiable planner, only for training the open-loop model (open_loop/train.py) ---
+# install separately for your CUDA version: pip install theseus-ai
