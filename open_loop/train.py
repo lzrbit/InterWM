@@ -256,7 +256,7 @@ if __name__ == "__main__":
     parser.add_argument('--split_file', type=str, default=None,
                         help='use a fixed train / validation split, e.g. open_loop/data_split/clips.csv.gz')
     parser.add_argument("--num_workers", type=int, default=8, help="number of dataloader workers")
-    parser.add_argument('--pretrain_epochs', type=int, help='epochs of pre-training the predictor without the planner', default=10)
+    parser.add_argument('--pretrain_epochs', type=int, help='epochs of pre-training the predictor without the planner', default=4)
     parser.add_argument('--train_epochs', type=int, help='number of training epochs', default=20)
     parser.add_argument('--batch_size', type=int, help='batch size', default=64)
     parser.add_argument('--learning_rate', type=float, help='learning rate', default=2e-4)

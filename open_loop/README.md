@@ -43,7 +43,7 @@ Trained with `train.py` using its default arguments (training requires
 | Batch size | 64 |
 | Optimizer | Adam, learning rate 2e-4 |
 | Schedule | StepLR, step 4 epochs, gamma 0.5 |
-| Epochs | 20 (first 10 without the planner, last 10 with the differentiable planner) |
+| Epochs | 20 (first 4 without the planner; the differentiable planner is added from the fifth epoch) |
 | Gradient clipping | 5.0 |
 
 ```bash
