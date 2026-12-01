@@ -122,9 +122,15 @@ and logged as `val-predictorADE` / `val-predictorFDE` in
 `--train_set` at it (the 90/10 split still applies) or reuse the validation
 file list saved in `selected_files_val.txt`.
 
-For single-scene inference and to inspect the learned world-model matrices,
-`planner_api.py` runs the predictor on one processed sample and returns the
-per-step `(A, B)` matrices and the mode scores:
+`planner_api.py` is the single entry point to the InterWM planner: every
+script that runs the world model or the MPC planner (the command below and
+`closed_loop_eval.py`) calls it, and none builds the network or the MPC problem
+itself. It provides `load_predictor` (trained world model), `query_world_model`
+(per-step `(A, B)` matrices, mode scores and neighbour predictions of one frame),
+`plan_step` (one MPC plan of the ego vehicle against the neighbour responses
+predicted by `(A, B)`) and `planner_api` (`query_world_model` on one processed
+sample). For single-scene inference and to inspect the learned world-model
+matrices:
 
 ```bash
 python planner_api.py \
@@ -135,8 +141,8 @@ python planner_api.py \
 
 ### Closed-loop (MPC-in-the-loop)
 
-`closed_loop_eval.py` runs a closed-loop simulation: at each step the predictor
-produces `(A, B)`, the MPC plans the ego control against the predicted neighbour
+`closed_loop_eval.py` runs a closed-loop simulation through `planner_api.py`: at
+each step `query_world_model` produces `(A, B)`, `plan_step` lets the MPC plan the ego control against the predicted neighbour
 reactions, the ego executes one step, and the scene is re-observed. Collisions
 and off-route events are logged; rendered frames and an `.mp4` animation are
 saved to `./testing_log/{name}/`.
@@ -173,7 +179,16 @@ draws the scene snapshots of every case under each style and the speed profiles 
 
 ---
 
-## 7. Paper figures
+## 7. Field-test trajectories
+
+[`field_test/`](field_test/README.md) contains the recorded trajectories of the 30
+valid digital-twin field tests: the automated vehicle running the InterWM planner
+and the background vehicle driven by a recruited driver, at 10 Hz in a local
+metric frame. `python field_test/plot.py` draws every run.
+
+---
+
+## 8. Paper figures
 
 The raw data and plotting scripts for the figures in the paper (Fig. 3, 4, 6, 7a,b, 8,
 and Supplementary Fig. S15) live in [`paper_results/`](paper_results/README.md). Each panel has its own
