@@ -22,16 +22,24 @@ Fig. S24 of the paper). The quantitative cross-dataset results are reported in t
 
 Scene files in `cases/` (same format as `../gameformer/cases`). Plan ADE / prediction ADE (m):
 
-| Case | Scenario and frame | InterWM | GameFormer |
-|---|---|---|---|
-| `AV2_case_1` | `06dd6a02-555f-4f24-87de-af0e692e8788`, t = 4 s | **0.35** / 1.00 | 4.14 / **0.99** |
-| `AV2_case_2` | `08494ea7-00df-48bb-be1d-7a19518b76df`, t = 5 s | **0.89 / 0.61** | 2.76 / 0.65 |
-| `AV2_case_3` | `08903b30-d4ff-4173-bf5f-9ad22eac521d`, t = 5 s | **0.72 / 0.13** | 3.86 / 0.18 |
+| Case | InterWM | GameFormer |
+|---|---|---|
+| `AV2_GameFormer_collision_03ea387c-b884-43e0-a6b4-071120cd08a2_t50` | **0.98** / **0.44** | 2.44 / 0.73 (collision) |
+| `AV2_GameFormer_collision_06721e94-d280-4059-af2b-5acfee25c963_t40` | **1.15** / **0.73** | 2.93 / 1.93 (collision) |
+| `AV2_GameFormer_collision_07f76766-cfd3-41bf-bb9f-f3bc6e1658cc_t30` | **0.88** / **0.47** | 1.62 / 0.73 (collision) |
+| `AV2_GameFormer_off_route_03b8e752-e33e-46a0-a2c4-98e2ffe60edd_t30` | **0.96** / **1.09** | 2.04 / 1.71 (off-route) |
+| `AV2_InterWM_better_00351569-255c-433e-b97b-e2a844d1b6e0_t50` | **0.55** / **0.46** | 1.19 / 1.03 |
+| `AV2_InterWM_better_053c3bcc-4786-4058-b1e3-465be3de0ab7_t20` | **0.57** / 1.82 | 3.25 / **1.72** |
+| `AV2_InterWM_better_06dd6a02-555f-4f24-87de-af0e692e8788_t40` | **0.35** / 1.00 | 4.14 / **0.99** |
+| `AV2_InterWM_better_08494ea7-00df-48bb-be1d-7a19518b76df_t50` | **0.89** / **0.61** | 2.76 / 0.65 |
+| `AV2_InterWM_better_08903b30-d4ff-4173-bf5f-9ad22eac521d_t50` | **0.72** / **0.13** | 3.86 / 0.18 |
+| `AV2_InterWM_better_09dbb9bd-2689-4a23-a0ac-74165d7b911f_t50` | **0.77** / **0.18** | 1.68 / 0.48 |
 
-In all three scenes the InterWM plan stays close to the human driver, while the GameFormer plan runs far beyond the
-human trajectory (cases 1 and 3) or turns into the side street (case 2).
+Selected with the same criteria as the WOMD cases (see `../gameformer/README.md`; 101 of the 3,984
+frames qualify). In all ten scenes the InterWM plan stays close to the human driver; the GameFormer
+plan collides, leaves the route or runs far beyond the human trajectory. Figures: `figures/<case>.png`.
 
-![case](figures/AV2_case_1.png)
+![case](figures/AV2_InterWM_better_06dd6a02-555f-4f24-87de-af0e692e8788_t40.png)
 
 ## Reproduction
 

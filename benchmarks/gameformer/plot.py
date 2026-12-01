@@ -2,7 +2,7 @@
 
     python plot.py
 
-Writes figures/Waymo_case_<n>.{pdf,png} (cases/Waymo_case_<n>.json: map, agents, both plans and both
+Writes figures/<case>.{pdf,png} for every cases/<case>.json (map, agents, both plans and both
 sets of predictions of one frame) and figures/latency_gameformer_vs_interwm.{pdf,png}
 (results/latency_{gpu,cpu}.json). Needs numpy and matplotlib only.
 """
